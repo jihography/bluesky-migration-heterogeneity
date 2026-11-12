@@ -1,0 +1,22 @@
+# Data and intermediate files contain post text and account information. Never commit them.
+data/
+Data/
+*.csv
+*.tsv
+*.xlsx
+*.pkl
+*.json
+*.db
+*.npy
+*.zip
+# Figures and reports written by the notebooks
+*.png
+*.pdf
+*.html
+# Credentials
+.env
+api_keys.txt
+# Tool files
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store

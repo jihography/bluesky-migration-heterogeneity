@@ -12,6 +12,7 @@ This repository contains the code. It does not contain the posts or the account 
 ## Repository structure
 
 ```
+data_collection/   Scripts that collect the posts through the Bluesky API
 notebooks/   Analysis notebooks, in the order of the pipeline (outputs removed)
 scripts/     Scripts for the final community detection and community labels
 prompts/     The three LLM prompts (example posts removed)
@@ -25,6 +26,9 @@ File names in the "Input" and "Output" columns are the names in the original wor
 
 | Step | File | Input | Output | Used for |
 |---|---|---|---|---|
+| 0 | `data_collection/bluesky_8_tag-collection.py` | Bluesky API (`app.bsky.feed.searchPosts`) | SQLite database with the raw API responses | Keyword search in time windows |
+| 0.1 | `data_collection/bluesky_9_readtweets_export_csv.py` | SQLite database | `*_tweets_migration.csv` | Export of the post fields to CSV |
+| – | `notebooks/00_model_comparison.ipynb` | annotated sample | accuracy for each model | Comparison of LLMs for the country classification |
 | 1 | `notebooks/01_period_filter_and_dedup.ipynb` | `bsky_migration_posts_0.csv` | `bsky_migration_posts_1.csv` | Keeps posts from 2023–2024, removes duplicates and empty posts |
 | 2 | `notebooks/02_translation.ipynb` | `bsky_migration_posts_1.csv` | `bsky_migration_posts_2.csv` | Language identification and translation to English |
 | 3.1 | `notebooks/03_1_removing_posts.ipynb` | `bsky_migration_posts_2.csv` | `bsky_migration_posts_3_1.csv` | Regular-expression filters (Supplementary Table on regular expressions) |
@@ -59,7 +63,7 @@ The OpenAI notebooks use the `openai` Python package before version 1.0 (`openai
 
 ## Data
 
-The posts were collected through the public Bluesky API. The posts contain account handles and personal opinions on a political topic. Thus, the post text and the account information are not in this repository.
+The posts were collected through the public Bluesky API. The posts contain account handles and personal opinions on a political topic. Thus, the post text, the account information, and the database with the raw API responses are not in this repository.
 
 The intermediate files that the notebooks write (for example the network JSON files) also contain post text. Do not add these files to the repository. The `.gitignore` file excludes data files.
 
@@ -74,8 +78,25 @@ The keywords, the collection period, and the filters are described in the manusc
 5. **Hashtag case.** `06_network_analysis_DE.ipynb` converts the hashtags to lowercase. The US and UK notebooks keep the original case.
 6. **Text standardization.** The step that expands contractions in `03_2_text_processing.ipynb` changes "U.K." to "YOU.K." and "U.S." to "YOU.S.".
 7. **Translation.** `02_translation.ipynb` translates posts with fewer than 512 characters. Longer posts keep their original text.
-8. **Dialectograms.** The notebooks follow Enggaard et al. (2024) with these differences: the co-occurrence statistic uses all word pairs in a post, while GloVe uses a window of 5 words; GloVe is a custom PyTorch implementation; candidate translations are restricted to the same part of speech. In the US–GB and GB–DE notebooks, the two corpora have exchanged roles in the sense-separation step. This does not change the score. The figures in the manuscript use raw projections (`07_dialectogram_figures.ipynb`).
-9. **File names.** Some notebooks read files that earlier runs of a step saved under other names (for example `hashtags_generated_all.csv` and `checkpoint_250121_classified_3.csv`).
+8. **Dialectograms.** The notebooks follow Enggaard et al. (2024) with these differences: the co-occurrence statistic uses all word pairs in a post, while GloVe uses a window of 5 words; GloVe is a custom PyTorch implementation; candidate translations are restricted to the same part of speech. In the US–GB and GB–DE notebooks, the two corpora have exchanged roles in the sense-separation step. This does not change the score. The figures in the manuscript use raw projections (`07_dialectogram_figures.ipynb`). The GloVe training in the notebooks has no fixed random seed. Thus, a new run does not give identical embeddings, and the results use the stored aligned embeddings.
+9. **Collection scripts.** The scripts are interactive cell scripts (`#%%`). In the saved version of the keyword list, one keyword is active and the other keywords are comments. The export script writes the handle, the display name, the text, the timestamps, and the engagement counts; it does not write the post URI.
+10. **File names.** Some notebooks read files that earlier runs of a step saved under other names (for example `hashtags_generated_all.csv` and `checkpoint_250121_classified_3.csv`).
+
+## Differences between the country notebooks
+
+The notebooks for the three countries have the same steps. These settings are different:
+
+| Setting | US | GB | DE |
+|---|---|---|---|
+| Input of `06_network_analysis` | `us.csv` | `hashtags_generated_all.csv` | `hashtags_generated_all.csv` |
+| Country filter (`country` contains) | `US` | `GB` | `DE` |
+| Country names removed from the hashtags | united states, US, USA, america | united kingdom, great britain, UK | germany |
+| Hashtag case | original | original | lowercase |
+| Input of `06_1_sentiment_network` | `us.csv` | `gb_hashtag_cleaned.csv` | `de_hashtag_cleaned.csv` |
+
+The 17 search keywords and five related forms (migrants, immigrants, refugees, asylum seeker, asylum seekers) are removed from the hashtags in all three notebooks.
+
+The three dialectogram notebooks read the same file of classified posts and select the posts of each country with the `country` column. In the sense-separation step, `US_DE` uses the first corpus as corpus 1; `US_GB` and `GB_DE` use the second corpus as corpus 1 (see note 8).
 
 ## Changes for this release
 
@@ -86,6 +107,7 @@ The notebooks are the working notebooks of the project with these changes:
 - The example posts in the few-shot prompts are replaced by a notice, to reduce the risk of identifying the original authors. To run these prompts, add your own examples.
 - Comments are translated to English.
 - Exploratory cells at the end of the first notebook, which are not used in the manuscript, are removed.
+- In the collection scripts, private file paths and one example account handle are replaced by placeholders.
 - Files are renamed so that they sort in pipeline order.
 
 No other code was changed.
