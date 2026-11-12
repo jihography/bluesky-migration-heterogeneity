@@ -28,7 +28,5 @@ spacy
 gensim
 tqdm
 openpyxl
-# data collection and model comparison
-lexrpc
-duckdb
+# model comparison
 anthropic
