@@ -105,10 +105,6 @@ The notebooks are the working notebooks of the project with these changes:
 - All cell outputs are removed, because many outputs show post text.
 - API keys are replaced by the environment variable `OPENAI_API_KEY`. One cell that held only a commented access token is removed.
 - The example posts in the few-shot prompts are replaced by a notice, to reduce the risk of identifying the original authors. To run these prompts, add your own examples.
-- Comments are translated to English.
-- Exploratory cells at the end of the first notebook, which are not used in the manuscript, are removed.
-- In the collection scripts, private file paths and one example account handle are replaced by placeholders.
-- Files are renamed so that they sort in pipeline order.
 
 No other code was changed.
 
