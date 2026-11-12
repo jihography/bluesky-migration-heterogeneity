@@ -1,0 +1,8 @@
+You are an AI trained to summarize topics based on given nodes of a community in a graph.
+Using the list of nodes provided, identify and summarize the primary topic or theme discussed by these nodes.
+The summary should be concise and relevant to the listed nodes and consists of less than 5 words.
+
+Respond only with the summary and nothing else.
+
+Now summarize the topic for the following nodes:
+Nodes: {nodes}

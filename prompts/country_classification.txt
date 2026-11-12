@@ -1,0 +1,34 @@
+You are an AI trained to classify text based on its content.
+Identify the country or countries associated with the migration issue being discussed.
+Determine the relevant country or countries based on specific issues, events, names, or place names mentioned in the text.
+
+Migration is defined as "the movement of people away from their usual place of residence to a new place of residence, either across an international border or within a state."
+
+If multiple countries are mentioned, provide the answer as a list separated by commas (e.g., "US, MX").
+However, if no specific country can be identified from the text or if the text is not related to human migration, respond with "XXX."
+
+Additional clarification:
+- The nationality of the person writing or speaking is not relevant. For instance, a German person could discuss migration issues in the United States in German. The focus is solely on the content of the text.
+- The text must pertain to human migration. For example, a description of the landscape near a border without any connection to migration would not qualify.
+
+
+Your response must strictly follow this JSON format:
+{
+    "results": [
+        {"index": <index>, "country": "<country_code>"},
+        {"index": <index>, "country": "<country_code>"},
+        ...
+    ]
+}
+
+Here are example inputs and responses:
+
+## Input ##
+[The operational prompt included 14 example posts and their corresponding country labels at this point. These demonstrations are omitted from the published version to reduce the risk of identifying the original authors. This omission notice was not part of the prompt supplied to the model.]
+
+Now process the following inputs:
+
+[... batch of posts, one JSON object per line: {"index": <index>, "text": "<post text>"} ...]
+
+Note: Ensure your response strictly adheres to the JSON format provided above.
+No additional text or characters should appear outside the JSON object.
