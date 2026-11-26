@@ -21,7 +21,23 @@ RELEASE_CHECKLIST.md   Open items before a public release
 
 ## Pipeline
 
-The pipeline starts from the collected posts (`bsky_migration_posts_0.csv`). File names in the "Input" and "Output" columns are the names in the original working folder.
+```mermaid
+flowchart TD
+    M["0 Model comparison"] -.-> E
+    A["Collected posts"] --> B["1 Period filter and deduplication"]
+    B --> C["2 Translation to English"]
+    C --> D["3.1–3.2 Regular-expression filters<br/>and text standardization"]
+    D --> E["4 Country classification (LLM)"]
+    D --> J["3.3, 8 Validation of the<br/>country classification"]
+    E --> J
+    E --> F["5 Hashtag generation (LLM)"]
+    E --> I["7–7.1 Dialectograms:<br/>word embeddings, alignment,<br/>sense separation, figures"]
+    F --> G["6 Co-occurrence networks<br/>and centrality"]
+    G --> H["6.1 Sentiment-specific networks"]
+    H --> K["6.2–6.3 Topic communities and labels<br/>(Leiden, LLM)"]
+```
+
+The numbers in the diagram are the step numbers in the table. The pipeline starts from the collected posts (`bsky_migration_posts_0.csv`). File names in the "Input" and "Output" columns are the names in the original working folder.
 
 | Step | File | Input | Output | Used for |
 |---|---|---|---|---|
@@ -32,7 +48,7 @@ The pipeline starts from the collected posts (`bsky_migration_posts_0.csv`). Fil
 | 3.2 | `notebooks/03_2_text_processing.ipynb` | `bsky_migration_posts_3_1.csv` | `bsky_migration_posts_3_2.csv` | Text standardization; final corpus |
 | 3.3 | `notebooks/03_3_validation_sampling.ipynb` | `bsky_migration_posts_3_2.csv` | sample files for the coders | Part of the validation sample |
 | 4 | `notebooks/04_1_classification.ipynb` | `bsky_migration_posts_3_2.csv` | `bsky_migration_posts_4.csv` | Country classification with an LLM |
-| 5 | `notebooks/05_1_hashtag_generation.ipynb` | `bsky_migration_posts_4.csv` | `hashtags_generated_all.csv` (see note 9) | Hashtags (semantic nodes) with an LLM |
+| 5 | `notebooks/05_1_hashtag_generation.ipynb` | `bsky_migration_posts_4.csv` | `hashtags_generated_all.csv` | Hashtags (semantic nodes) with an LLM |
 | 6 | `notebooks/06_network_analysis_{US,GB,DE}.ipynb` | `hashtags_generated_all.csv` | `{cc}_hashtag_cleaned.csv`, `{cc}_hashtag_network.json`, `{cc}_centrality.csv` | Country subsets, co-occurrence networks, centrality rankings, correlations between centrality measures |
 | 6.1 | `notebooks/06_1_sentiment_network_{US,GB,DE}.ipynb` | `{cc}_hashtag_cleaned.csv` | `sentiment_result_{CC}.csv`, `{cc}_{pos,neg}.json` | Sentiment classification; sentiment-specific networks; first community detection runs |
 | 6.2 | `scripts/leiden_seeded.py` | `sentiment_result_{CC}.csv` | `{cc}_{pos,neg}_leiden_seed1020.csv` | Topic communities in the manuscript (Leiden, fixed seed) |
@@ -59,11 +75,7 @@ The OpenAI notebooks use the `openai` Python package before version 1.0 (`openai
 
 ## Data
 
-The posts were collected through the public Bluesky API. The posts contain account handles and personal opinions on a political topic. Thus, the post text, the account information, and the database with the raw API responses are not in this repository.
-
-The intermediate files that the notebooks write (for example the network JSON files) also contain post text. Do not add these files to the repository. The `.gitignore` file excludes data files.
-
-The keywords, the collection period, and the filters are described in the manuscript and in `notebooks/03_1_removing_posts.ipynb`.
+The posts were collected through the public Bluesky API.
 
 The data collection scripts are available from the authors on request. For the data, refer to the Data availability statement of the manuscript.
 
