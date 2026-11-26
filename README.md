@@ -81,11 +81,7 @@ The data collection scripts are available from the authors on request. For the d
 
 ## Requirements
 
-Python 3 and the packages in `requirements.txt`. The spaCy model `en_core_web_sm` and the NLTK resources `punkt`, `punkt_tab`, and `stopwords` are also necessary.
-
-## Comments
-
-If you find an error or have a comment, open a GitHub issue in this repository or send an email to the authors. We will use your comments to correct the repository.
+Python 3 and the packages in `requirements.txt`.
 
 ## Reference for the dialectogram method
 
