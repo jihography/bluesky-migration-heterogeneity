@@ -7,8 +7,6 @@ Code for the manuscript
 
 The study compares migration-related posts on Bluesky (2023–2024) that refer to the United States, the United Kingdom, and Germany. It uses three analyses: semantic co-occurrence networks of LLM-generated hashtags, sentiment-specific topic communities, and dialectograms of word embeddings.
 
-This repository contains the analysis code. It does not contain the posts, the account information, or the data collection scripts (see [Data](#data)).
-
 ## Repository structure
 
 ```
