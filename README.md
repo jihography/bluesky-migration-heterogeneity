@@ -67,31 +67,6 @@ The keywords, the collection period, and the filters are described in the manusc
 
 The data collection scripts are available from the authors on request. For the data, refer to the Data availability statement of the manuscript.
 
-## Notes on reproducibility
-
-An exact reproduction of the results is not possible. The posts cannot be distributed, authors can delete their posts on Bluesky after the collection, and the LLM steps do not give identical output in a new run. This repository documents the procedure. The analyses after the LLM steps use the stored LLM output.
-
-1. **LLM steps.** The country labels, the hashtags, and the community labels come from OpenAI models. A new run does not give identical output, and the models can change or become unavailable. The hashtags were generated with the default temperature.
-2. **Community detection.** Leiden is a stochastic algorithm. The communities in the manuscript come from `scripts/leiden_seeded.py` with seed 1020. The Leiden cells in `notebooks/06_1_sentiment_network_*.ipynb` have no seed; their output is not used in the manuscript. With the same seed, a different version of `leidenalg` or `igraph`, or a different edge order, can give a different partition.
-3. **Community labels.** The labels in the manuscript come from `scripts/label_communities.py` (one model, temperature 0, full node list of each community). The labels were generated with an earlier revision of this script that sent the same requests. The label cells in `notebooks/06_1_sentiment_network_*.ipynb` are from earlier runs.
-4. **Algorithm named "infomap" in the 6.1 notebooks.** In `apply_community_detection`, the branch with the name `infomap` runs the Walktrap algorithm. The comparison of Leiden, Infomap, and Label Propagation in the Supplementary Information comes from a separate run (see `RELEASE_CHECKLIST.md`).
-5. **Hashtag case.** `06_network_analysis_DE.ipynb` converts the hashtags to lowercase. The US and UK notebooks keep the original case.
-6. **Text standardization.** The step that expands contractions in `03_2_text_processing.ipynb` changes "U.K." to "YOU.K." and "U.S." to "YOU.S.".
-7. **Translation.** `02_translation.ipynb` translates posts with fewer than 512 characters. Longer posts keep their original text.
-8. **Dialectograms.** The notebooks follow Enggaard et al. (2024) with these differences: the co-occurrence statistic uses all word pairs in a post, while GloVe uses a window of 5 words; GloVe is a custom PyTorch implementation; candidate translations are restricted to the same part of speech. In the US–GB and GB–DE notebooks, the two corpora have exchanged roles in the sense-separation step. This does not change the score. The figures in the manuscript use raw projections (`07_dialectogram_figures.ipynb`). The GloVe training in the notebooks has no fixed random seed. Thus, a new run does not give identical embeddings, and the results use the stored aligned embeddings.
-9. **File names.** The networks in the manuscript use `hashtags_generated_all.csv`, the output of the first run of the hashtag step. `05_1_hashtag_generation.ipynb` is the saved version of a later run with the same model and the same prompt; it writes `bsky_migration_posts_5_1.csv`. The output of the later run is not used in the manuscript. The dialectogram notebooks read `checkpoint_250121_classified_3.csv`, a file of classified posts from an earlier run of the classification step.
-
-## Changes for this release
-
-The notebooks are the working notebooks of the project with these changes:
-
-- All cell outputs are removed, because many outputs show post text.
-- API keys are replaced by the environment variable `OPENAI_API_KEY`. One cell that held only a commented access token is removed.
-- The example posts in the few-shot prompts are replaced by a notice, to reduce the risk of identifying the original authors. To run these prompts, add your own examples.
-- In `06_network_analysis_US.ipynb` and `06_1_sentiment_network_US.ipynb`, the name of the input file is corrected. The saved versions read `us.csv`, a file from the later run of the hashtag step (see note 9). The notebooks now read `hashtags_generated_all.csv` and `us_hashtag_cleaned.csv`, the files that the results in the manuscript use. The UK and Germany notebooks already read these files.
-
-No other code was changed.
-
 ## Requirements
 
 Python 3 and the packages in `requirements.txt`. The spaCy model `en_core_web_sm` and the NLTK resources `punkt`, `punkt_tab`, and `stopwords` are also necessary.
