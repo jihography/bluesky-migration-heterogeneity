@@ -1,4 +1,5 @@
 # Data and intermediate files contain post text and account information. Never commit them.
+# The only data file in the repository is post_ids/post_ids.csv.gz (post URIs, no text, no handles).
 data/
 Data/
 *.csv
@@ -6,6 +7,8 @@ Data/
 *.xlsx
 *.pkl
 *.json
+*.jsonl
+*.state
 *.db
 *.npy
 *.zip
