@@ -16,7 +16,6 @@ The study compares migration-related posts on Bluesky (2023–2024) that refer t
 | `notebooks/` | Analysis notebooks in pipeline order (outputs removed) |
 | `scripts/` | Final community detection and community labels |
 | `prompts/` | The three LLM prompts (example posts removed) |
-| `NOTES.md` | Pipeline with file names, detailed notes on reproducibility, changes for this release |
 
 ## Pipeline
 
@@ -85,8 +84,6 @@ An exact reproduction of the results is not possible. The posts cannot be distri
 - **Topic communities:** Leiden with seed 1020 (`scripts/leiden_seeded.py`).
 - **Community labels:** one model with temperature 0 (`scripts/label_communities.py`).
 - **Word embeddings:** the GloVe training has no fixed seed. The results use the stored aligned embeddings.
-
-`NOTES.md` gives the details.
 
 ## Requirements
 

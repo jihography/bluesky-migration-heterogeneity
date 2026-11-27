@@ -23,3 +23,6 @@ api_keys.txt
 .ipynb_checkpoints/
 __pycache__/
 .DS_Store
+# Author working files
+NOTES.md
+RELEASE_CHECKLIST.md
