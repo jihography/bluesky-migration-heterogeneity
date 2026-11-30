@@ -1,0 +1,37 @@
+network,rank,topic,top5,model
+de_neg,1,German political landscape,"['politics', 'afd', 'cdu', 'fascism', 'government']",gpt-4o-2024-08-06
+de_neg,2,Far-right extremism and immigration.,"['far right', 'violence', 'extremism', 'terrorism', 'media']",gpt-4o-2024-08-06
+de_neg,3,European border security issues,"['eu', 'security', 'travel', 'france', 'border controls']",gpt-4o-2024-08-06
+de_neg,4,German history and border issues,"['history', 'historical context', 'holocaust', 'east germany', 'justice']",gpt-4o-2024-08-06
+de_neg,5,Cultural identity and immigration,"['identity', 'trump', 'family', 'culture', 'heritage']",gpt-4o-2024-08-06
+de_neg,6,European geopolitical tensions,"['europe', 'russia', 'debate', 'law', 'war']",gpt-4o-2024-08-06
+de_pos,1,European travel and border experiences,"['travel', 'netherlands', 'france', 'experience', 'switzerland']",gpt-4o-2024-08-06
+de_pos,2,German politics and immigration,"['politics', 'policy', 'afd', 'cdu', 'elections']",gpt-4o-2024-08-06
+de_pos,3,Community support and solidarity,"['community', 'support', 'christmas', 'ukraine', 'volunteering']",gpt-4o-2024-08-06
+de_pos,4,Migration and political research,"['research', 'project', 'public opinion', 'women', 'kenya']",gpt-4o-2024-08-06
+de_pos,5,German-American History,"['history', 'racism', 'war', 'exploration', 'hamburg']",gpt-4o-2024-08-06
+de_pos,6,Social and political issues,"['diversity', 'human rights', 'democracy', 'greens', 'trump']",gpt-4o-2024-08-06
+gb_neg,1,UK political landscape,"['Politics', 'Labour', 'Tories', 'Starmer', 'Farage']",gpt-4o-2024-08-06
+gb_neg,2,UK immigration and asylum policies,"['Government', 'Rwanda', 'Home Office', 'Deportation', 'Policies']",gpt-4o-2024-08-06
+gb_neg,3,Brexit economic and border issues,"['Brexit', 'Economy', 'EU', 'Travel', 'Ireland']",gpt-4o-2024-08-06
+gb_neg,4,Racism and immigration tensions,"['Racism', 'Media', 'Violence', 'Far Right', 'Riots']",gpt-4o-2024-08-06
+gb_neg,5,British identity and immigration,"['History', 'Identity', 'Culture', 'Family', 'Britain']",gpt-4o-2024-08-06
+gb_neg,6,Immigration and Policy Issues,"['Policy', 'NHS', 'Education', 'Governance', 'Australia']",gpt-4o-2024-08-06
+gb_pos,1,Refugee support and advocacy,"['Community', 'Support', 'Diversity', 'Advocacy', 'Charity']",gpt-4o-2024-08-06
+gb_pos,2,UK Wildlife and Nature Exploration,"['Travel', 'Nature', 'England', 'Wales', 'Wildlife']",gpt-4o-2024-08-06
+gb_pos,3,UK Policy and Brexit Impact,"['Policy', 'Brexit', 'Economy', 'Government', 'Society']",gpt-4o-2024-08-06
+gb_pos,4,Politics and Immigration,"['Politics', 'Labour', 'Media', 'Racism', 'France']",gpt-4o-2024-08-06
+gb_pos,5,Cultural Diversity and Migration,"['Culture', 'London', 'Celebration', 'Humor', 'Food']",gpt-4o-2024-08-06
+gb_pos,6,Scottish identity and immigration,"['Scotland', 'British', 'Football', 'Trade', 'Ancestry']",gpt-4o-2024-08-06
+us_neg,1,US-Mexico border security issues,"['Canada', 'Texas', 'Crime', 'Border Security', 'Violence']",gpt-4o-2024-08-06
+us_neg,2,US Immigration Politics,"['Biden', 'Democrats', 'Republicans', 'GOP', 'Immigration Policy']",gpt-4o-2024-08-06
+us_neg,3,Immigration and Economic Impact,"['Economy', 'Labor', 'Society', 'Illegal Immigration', 'MAGA']",gpt-4o-2024-08-06
+us_neg,4,"Trump, Immigration, Political Division","['Politics', 'Trump', 'Criticism', 'Border Wall', 'Lies']",gpt-4o-2024-08-06
+us_neg,5,Racism and Immigration History,"['Racism', 'History', 'Community', 'Identity', 'Fear']",gpt-4o-2024-08-06
+us_neg,6,Immigration and legal issues,"['Policy', 'Deportation', 'Rights', 'Law', 'ICE']",gpt-4o-2024-08-06
+us_pos,1,US Immigration and Border Policy,"['Politics', 'Trump', 'Economy', 'Biden', 'Policy']",gpt-4o-2024-08-06
+us_pos,2,Travel and Border Experiences,"['Travel', 'Experience', 'Nature', 'Geography', 'Arizona']",gpt-4o-2024-08-06
+us_pos,3,Immigrant culture and identity,"['Culture', 'Family', 'Diversity', 'Identity', 'Food']",gpt-4o-2024-08-06
+us_pos,4,Immigrant rights and advocacy,"['Support', 'Advocacy', 'Rights', 'Activism', 'Voting']",gpt-4o-2024-08-06
+us_pos,5,Community and Immigration,"['Community', 'Connection', 'Social Media', 'Work', 'Welcome']",gpt-4o-2024-08-06
+us_pos,6,Immigration and Education,"['History', 'Education', 'Research', 'Language', 'Collaboration']",gpt-4o-2024-08-06

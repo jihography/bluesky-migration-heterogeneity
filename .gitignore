@@ -1,5 +1,6 @@
 # Data and intermediate files contain post text and account information. Never commit them.
-# The only data file in the repository is post_ids/post_ids.csv.gz (post URIs, no text, no handles).
+# The only data files in the repository are post_ids/post_ids.csv.gz (post URIs, no text, no handles)
+# and the result files in results/ (no text, no user information).
 data/
 Data/
 *.csv
@@ -26,3 +27,6 @@ __pycache__/
 # Author working files
 NOTES.md
 RELEASE_CHECKLIST.md
+# Result files (exceptions to the rules above)
+!results/**/*.csv
+!results/**/*.pkl

@@ -1,0 +1,67 @@
+# Result files
+
+These files are the stored results of the analysis. They do not contain post text or user information.
+
+`row_id` is the row number in `annotations/post_annotations.csv`. It is not a post ID, and it has no link to `post_ids/`.
+
+## annotations/
+
+| File | Rows | Content |
+|---|---|---|
+| `post_annotations.csv` | 290,095 posts | Output of the two LLM steps for each post of the analysis |
+
+| Column | Content |
+|---|---|
+| `row_id` | Row number |
+| `createdyear` | Year of the post |
+| `language_code` | Language of the original post |
+| `country` | Country labels from the LLM (step 4), ISO codes |
+| `hashtags` | Hashtags from the LLM (step 5), up to five for each post |
+
+## sentiment/
+
+| File | Rows | Content |
+|---|---|---|
+| `sentiment_result_US.csv` | 171,144 | Posts that refer to the United States |
+| `sentiment_result_GB.csv` | 28,444 | Posts that refer to the United Kingdom |
+| `sentiment_result_DE.csv` | 9,581 | Posts that refer to Germany |
+
+| Column | Content |
+|---|---|
+| `row_id` | Row number in `post_annotations.csv` |
+| `country` | Country labels of the post |
+| `hashtags` | Cleaned hashtags, the nodes of the networks (step 6) |
+| `sentiment` | `Positive`, `Neutral`, or `Negative` (step 6.1) |
+| `score` | Score of the sentiment label |
+
+The row order is the order of the original files. Do not change it: the community detection depends on the order of the edges.
+
+## centrality/
+
+`{us,gb,de}_centrality.csv`: ranking of the hashtags for four centrality measures (betweenness, closeness, PageRank, eigenvector). For each measure, `..._id` is the hashtag at that rank and `..._value` is the standardized value. Source of the centrality table in the manuscript.
+
+## communities/
+
+| File | Content |
+|---|---|
+| `{us,gb,de}_{pos,neg}_leiden_seed1020.csv` | Topic communities of the six sentiment-specific networks (Leiden, seed 1020). `Community` 0 is the largest. `Nodes` gives each hashtag and its frequency |
+| `labels_seed1020.csv` | Labels of the six largest communities of each network from the LLM (step 6.2). The manuscript uses the labels of the five largest communities, with edited capitalization |
+| `network_summary_seed1020.csv` | Posts, nodes, edges, number of communities, and modularity of each network |
+
+To make the community files again:
+
+```
+python3 scripts/leiden_seeded.py results/sentiment out 1020
+```
+
+With `leidenalg` 0.12.0 and `igraph` 1.0.0, the output files are identical to the files in this folder.
+
+## dialectogram/
+
+| File | Content |
+|---|---|
+| `sense_of_separation_{us_gb,us_de,uk_de}.csv` | Sense-separation score of each focal word |
+| `aligned_embeddings_{US_GB,US_DE,GB_DE}.pkl` | Aligned word embeddings of the two corpora (two dictionaries: word to vector with 300 dimensions) |
+| `companion_{US_GB,US_DE,GB_DE}.pkl` | Word frequencies, parts of speech, and co-occurrence neighbours; input of `notebooks/07_dialectogram_figures.ipynb` |
+
+The `.pkl` files are Python pickle files. Load pickle files only from a source that you trust.

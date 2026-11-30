@@ -1,11 +1,11 @@
-# Migration discourse on Bluesky: code and post IDs
+# Migration discourse on Bluesky: code, post IDs, and results
 
-Code and post IDs for the manuscript
+Code, post IDs, and result files for the manuscript
 
 > **Different Borders, Different Meanings: Analyzing Country-Level Heterogeneity in Migration Discourse Online**
 > Jisu Kim, Jiho Kwak, Egor Kotov, Tom Theile
 
-The study compares migration-related posts on Bluesky (2023–2024) that refer to the United States (`US`), the United Kingdom (`GB`), and Germany (`DE`). This repository contains the data collection scripts, the analysis code, the LLM prompts, and the list of post IDs. It does not contain the post text or the account information.
+The study compares migration-related posts on Bluesky (2023–2024) that refer to the United States (`US`), the United Kingdom (`GB`), and Germany (`DE`). This repository contains the data collection scripts, the analysis code, the LLM prompts, the list of post IDs, and the result files. It does not contain the post text or the account information.
 
 ## Contents
 
@@ -16,6 +16,7 @@ The study compares migration-related posts on Bluesky (2023–2024) that refer t
 | `notebooks/` | Analysis notebooks in pipeline order (outputs removed) |
 | `scripts/` | Final community detection and community labels |
 | `prompts/` | The three LLM prompts (example posts removed) |
+| `results/` | Result files: LLM annotations, sentiment labels, centrality, communities, dialectograms (no post text, no user information) |
 
 ## Pipeline
 
@@ -77,11 +78,23 @@ Instead, `post_ids/post_ids.csv.gz` gives the post ID (post URI) of each of the 
 
 With `data_collection/rehydrate_posts.py`, you can download the posts again from Bluesky. Posts that the authors deleted after the collection are not available. For more information, refer to the Data availability statement of the manuscript.
 
+## Results
+
+`results/` contains the stored results of the analysis. The files do not contain post text or user information. `results/README.md` gives the columns of each file.
+
+| Folder | Content | Step |
+|---|---|---|
+| `results/annotations/` | Country labels and hashtags of the 290,095 posts of the analysis | 4, 5 |
+| `results/sentiment/` | Cleaned hashtags and sentiment label of each post for the US, the UK, and Germany | 6, 6.1 |
+| `results/centrality/` | Centrality rankings of the hashtags | 6 |
+| `results/communities/` | Topic communities and their labels | 6.2 |
+| `results/dialectogram/` | Sense-separation scores, aligned embeddings, and the input of the figures | 7 |
+
 ## Reproducibility
 
 An exact reproduction of the results is not possible. The posts cannot be distributed, authors can delete their posts on Bluesky after the collection, and the LLM steps do not give identical output in a new run. The analyses after the LLM steps use the stored LLM output.
 
-- **Topic communities:** Leiden with seed 1020 (`scripts/leiden_seeded.py`).
+- **Topic communities:** Leiden with seed 1020 (`scripts/leiden_seeded.py`). The command `python3 scripts/leiden_seeded.py results/sentiment out 1020` gives the files in `results/communities/` again.
 - **Community labels:** one model with temperature 0 (`scripts/label_communities.py`).
 - **Word embeddings:** the GloVe training has no fixed seed. The results use the stored aligned embeddings.
 
