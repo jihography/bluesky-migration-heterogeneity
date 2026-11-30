@@ -90,18 +90,6 @@ With `data_collection/rehydrate_posts.py`, you can download the posts again from
 | `results/communities/` | Topic communities and their labels | 6.2 |
 | `results/dialectogram/` | Sense-separation scores, aligned embeddings, and the input of the figures | 7 |
 
-## Reproducibility
-
-An exact reproduction of the results is not possible. The posts cannot be distributed, authors can delete their posts on Bluesky after the collection, and the LLM steps do not give identical output in a new run. The analyses after the LLM steps use the stored LLM output.
-
-- **Topic communities:** Leiden with seed 1020 (`scripts/leiden_seeded.py`). The command `python3 scripts/leiden_seeded.py results/sentiment out 1020` gives the files in `results/communities/` again.
-- **Community labels:** one model with temperature 0 (`scripts/label_communities.py`).
-- **Word embeddings:** the GloVe training has no fixed seed. The results use the stored aligned embeddings.
-
-## Requirements
-
-Python 3 and the packages in `requirements.txt`, the spaCy model `en_core_web_sm`, and the NLTK resources `punkt`, `punkt_tab`, and `stopwords`. The OpenAI notebooks use the `openai` package before version 1.0. Set the key in the environment variable `OPENAI_API_KEY`.
-
 ## Comments
 
 If you find an error or have a comment, open a GitHub issue or send an email to the authors.
