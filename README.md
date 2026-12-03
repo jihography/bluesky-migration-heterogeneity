@@ -3,7 +3,7 @@
 Code, post IDs, and result files for the manuscript
 
 > **Different Borders, Different Meanings: Analyzing Country-Level Heterogeneity in Migration Discourse Online**
-> Jisu Kim, Jiho Kwak, Egor Kotov, Tom Theile
+> Jisu Kim, Jiho Kwak, Egor Kotov, Tom Theile, *Under Review*
 
 The study compares migration-related posts on Bluesky (2023–2024) that refer to the United States (`US`), the United Kingdom (`GB`), and Germany (`DE`). This repository contains the data collection scripts, the analysis code, the LLM prompts, the list of post IDs, and the result files. It does not contain the post text or the account information.
 
@@ -14,7 +14,7 @@ The study compares migration-related posts on Bluesky (2023–2024) that refer t
 | `data_collection/` | Collection of the posts through the Bluesky API, export, post IDs, rehydration |
 | `post_ids/` | List of the post IDs (post URIs) of the collected posts |
 | `notebooks/` | Analysis notebooks in pipeline order (outputs removed) |
-| `scripts/` | Final community detection and community labels |
+| `scripts/` | Community detection, community labels, and centrality from the result files |
 | `prompts/` | The three LLM prompts (example posts removed) |
 | `results/` | Result files: LLM annotations, sentiment labels, centrality, communities, dialectograms (no post text, no user information) |
 
@@ -89,6 +89,16 @@ With `data_collection/rehydrate_posts.py`, you can download the posts again from
 | `results/centrality/` | Centrality rankings of the hashtags | 6 |
 | `results/communities/` | Topic communities and their labels | 6.2 |
 | `results/dialectogram/` | Sense-separation scores, aligned embeddings, and the input of the figures | 7 |
+
+The scripts in `scripts/` use only the files in `results/sentiment/` and give the files in `results/centrality/` and `results/communities/` again:
+
+| Script | Output |
+|---|---|
+| `scripts/centrality_from_results.py` | Centrality rankings and the correlations between the centrality measures |
+| `scripts/leiden_seeded.py` | Topic communities (Leiden, seed 1020) |
+| `scripts/infomap_seeded.py` | Infomap partitions (seed 1020) |
+| `scripts/label_propagation_from_results.py` | Label Propagation partitions |
+| `scripts/label_communities.py` | Community labels (OpenAI API key necessary) |
 
 ## Comments
 

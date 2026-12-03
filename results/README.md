@@ -2,6 +2,8 @@
 
 These files are the stored results of the analysis. They do not contain post text or user information.
 
+`row_id` links the files of `annotations/` and `sentiment/`: rows with the same `row_id` refer to the same post. `row_id` is the row number in `annotations/post_annotations.csv`. It is not a post ID, and it does not link to `post_ids/`.
+
 ## annotations/
 
 | File | Rows | Content |
@@ -28,13 +30,19 @@ These files are the stored results of the analysis. They do not contain post tex
 |---|---|
 | `row_id` | Row number in `post_annotations.csv` |
 | `country` | Country labels of the post |
-| `hashtags` | Cleaned hashtags, the nodes of the networks (step 6) |
+| `hashtags` | Cleaned hashtags, the nodes of the networks (step 6). The search keywords and the country names are removed, so they can differ from the hashtags of the same post in `post_annotations.csv` |
 | `sentiment` | `Positive`, `Neutral`, or `Negative` (step 6.1) |
 | `score` | Score of the sentiment label |
 
 ## centrality/
 
 `{us,gb,de}_centrality.csv`: ranking of the hashtags for four centrality measures (betweenness, closeness, PageRank, eigenvector). `rank` starts at 0. For each measure, `..._id` is the hashtag at that rank and `..._value` is the standardized value.
+
+To make the centrality files and the correlations between the measures again:
+
+```
+python3 scripts/centrality_from_results.py results/sentiment out
+```
 
 ## communities/
 
@@ -58,6 +66,12 @@ To make the Infomap files again:
 
 ```
 python3 scripts/infomap_seeded.py results/sentiment out 1020
+```
+
+To make the Label Propagation files again (the algorithm has no random step):
+
+```
+python3 scripts/label_propagation_from_results.py results/sentiment out
 ```
 
 ## dialectogram/
