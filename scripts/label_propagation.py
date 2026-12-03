@@ -2,8 +2,8 @@
 Same steps as notebooks/06_1_sentiment_network_*.ipynb: unweighted graph, largest
 connected component, networkx label_propagation_communities (semi-synchronous).
 The algorithm has no random step, so the same input gives the same partition.
-usage: label_propagation_from_results.py <data_dir> <out_dir>
-example: python3 scripts/label_propagation_from_results.py results/sentiment out"""
+usage: label_propagation.py <data_dir> <out_dir>
+example: python3 scripts/label_propagation.py results/sentiment out"""
 import sys, os, ast, pandas as pd, networkx as nx
 from itertools import combinations
 from collections import Counter

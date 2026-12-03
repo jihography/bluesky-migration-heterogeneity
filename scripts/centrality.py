@@ -3,8 +3,8 @@ Same steps as notebooks/06_network_analysis_*.ipynb: nodes are the cleaned hasht
 edge weight is the number of posts with both hashtags; betweenness and closeness use
 the distance 1/weight, PageRank and eigenvector use the weight; each measure is
 standardized (z-score). The measures have no random step.
-usage: centrality_from_results.py <data_dir> <out_dir> [--skip-slow]
-example: python3 scripts/centrality_from_results.py results/sentiment out
+usage: centrality.py <data_dir> <out_dir> [--skip-slow]
+example: python3 scripts/centrality.py results/sentiment out
 --skip-slow computes only PageRank and eigenvector centrality (the measure of Table 1).
 Betweenness and closeness of the US network can take many hours.
 Output: {us,gb,de}_centrality.csv (same columns as results/centrality/) and

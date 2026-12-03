@@ -41,7 +41,7 @@ These files are the stored results of the analysis. They do not contain post tex
 To make the centrality files and the correlations between the measures again:
 
 ```
-python3 scripts/centrality_from_results.py results/sentiment out
+python3 scripts/centrality.py results/sentiment out
 ```
 
 ## communities/
@@ -71,7 +71,7 @@ python3 scripts/infomap_seeded.py results/sentiment out 1020
 To make the Label Propagation files again (the algorithm has no random step):
 
 ```
-python3 scripts/label_propagation_from_results.py results/sentiment out
+python3 scripts/label_propagation.py results/sentiment out
 ```
 
 ## dialectogram/

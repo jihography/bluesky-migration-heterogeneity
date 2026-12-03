@@ -94,10 +94,10 @@ The scripts in `scripts/` use only the files in `results/sentiment/` and give th
 
 | Script | Output |
 |---|---|
-| `scripts/centrality_from_results.py` | Centrality rankings and the correlations between the centrality measures |
+| `scripts/centrality.py` | Centrality rankings and the correlations between the centrality measures |
 | `scripts/leiden_seeded.py` | Topic communities (Leiden, seed 1020) |
 | `scripts/infomap_seeded.py` | Infomap partitions (seed 1020) |
-| `scripts/label_propagation_from_results.py` | Label Propagation partitions |
+| `scripts/label_propagation.py` | Label Propagation partitions |
 | `scripts/label_communities.py` | Community labels (OpenAI API key necessary) |
 
 ## Comments
