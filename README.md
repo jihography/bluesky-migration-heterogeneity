@@ -5,6 +5,12 @@ Code, post IDs, and result files for the manuscript
 > **Different Borders, Different Meanings: Analyzing Country-Level Heterogeneity in Migration Discourse Online**
 > Jisu Kim, Jiho Kwak, Egor Kotov, Tom Theile, *Under Review*
 
+## Abstract
+
+Migration is a prominent political topic, but its framing varies across country-referential contexts. This study examines migration-related discourse on Bluesky from 2023 to 2024 in posts referring to the United States, the United Kingdom, and Germany across three levels: thematic centrality, affective organization, and lexical framing. We use a large language model to identify the country discussed in each post, rather than infer the author's location, and combine semantic network analysis, sentiment classification, community detection, and dialectograms. Political actors and policy themes occupy central positions across three corpora, alongside references to US partisan politics and border enforcement, UK Brexit and asylum debates, and German far-right politics and refugee policy. Posts classified as negative outnumber those classified as positive across all three corpora. Negative-sentiment communities emphasize political conflict and governance, while positive-sentiment communities include mobility, culture, and community support. Lexical comparisons highlight economic and immigration-related associations of *worker* in US-referential posts, party-related associations of *alternative* in Germany-referential posts, and contrasting Brexit-related and migration-governance associations of *EU* in UK- and Germany-referential posts, respectively. These analyses characterize how thematic organization, affective tone, and lexical associations differ across country-referential migration discussions, without treating the patterns as representative national attitudes or sentiment as migration stance.
+
+## Repository
+
 The study compares migration-related posts on Bluesky (2023–2024) that refer to the United States (`US`), the United Kingdom (`GB`), and Germany (`DE`). This repository contains the data collection scripts, the analysis code, the LLM prompts, the list of post IDs, and the result files. It does not contain the post text or the account information.
 
 ## Contents
@@ -82,6 +88,8 @@ With `data_collection/rehydrate_posts.py`, you can download the posts again from
 
 `results/` contains the stored results of the analysis. The files do not contain post text or user information. `results/README.md` gives the columns of each file.
 
+`row_id` links the files in `results/annotations/` and `results/sentiment/`: rows with the same `row_id` refer to the same post.
+
 | Folder | Content | Step |
 |---|---|---|
 | `results/annotations/` | Country labels and hashtags of the 290,095 posts of the analysis | 4, 5 |
@@ -106,4 +114,4 @@ If you find an error or have a comment, open a GitHub issue or send an email to 
 
 ## Reference for the dialectogram method
 
-Enggaard, T., Lohse, A., Pedersen, M. A., & Lehmann, S. (2024). Analyzing differences between discursive communities using dialectograms. *Scientific Reports*, 14, 22497.
+Enggaard, T., Lohse, A., Pedersen, M. A., & Lehmann, S. (2024). Analyzing differences between discursive communities using dialectograms. *Scientific Reports*, 14, 22497.  https://doi.org/10.1038/s41598-024-72144-1
